@@ -26,19 +26,19 @@ Douban → douban/ → MySQL → week4/backend/ → movie-dashboard/
 
 - Python 3.10+
 - Node.js 20.19+ or 22.12+
-- MySQL running on `localhost:3306`
+- MySQL
 
 ```bash
-pip install requests lxml beautifulsoup4 sqlalchemy pymysql flask flask-cors mysql-connector-python numpy
+pip install requests lxml beautifulsoup4 sqlalchemy pymysql flask flask-cors mysql-connector-python python-dotenv numpy
 ```
 
-Connection settings are written directly in the code. Change them to match your own MySQL account in `douban/db.py`, `douban/main.py`, and `week4/backend/app.py`.
+Copy `.env.example` to `.env` in the repository root and set your MySQL account there, including `MYSQL_PASSWORD`. All scripts read their connection settings from this file. It is ignored by Git, so do not put credentials in the code.
 
 ### Run
 
 Run each step from the repository root.
 
-1. Scrape the movies. This creates the `test` database and `movies` table if needed. Requests are deliberately spaced out, so it takes several minutes.
+1. Scrape the movies. This creates the database (`test` by default) and `movies` table if needed. Requests are deliberately spaced out, so it takes several minutes.
 
    ```bash
    python -m douban.main
@@ -69,7 +69,7 @@ Run each step from the repository root.
 
 ## Baidu trending searches
 
-Set your MySQL account in `baiduHotSearch.py`, then create the table it writes to in the `test` database:
+Set up `.env` as described above, then create the table the script writes to in your configured database:
 
 ```sql
 CREATE TABLE hotsearch (

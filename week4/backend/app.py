@@ -1,17 +1,22 @@
+import os
+
+from dotenv import load_dotenv
 from flask import Flask, jsonify
 from flask_cors import CORS
 import pymysql
+
+load_dotenv()
 
 app = Flask(__name__)
 CORS(app)
 
 
 DB_CONFIG = {
-    "host": "localhost",
-    "user": "root",
-    "password": "Rutgers123456",
-    "database": "test",
-    "port": 3306,
+    "host": os.getenv("MYSQL_HOST", "localhost"),
+    "user": os.getenv("MYSQL_USER", "root"),
+    "password": os.environ["MYSQL_PASSWORD"],
+    "database": os.getenv("MYSQL_DATABASE", "test"),
+    "port": int(os.getenv("MYSQL_PORT", "3306")),
     "charset": "utf8mb4"
 }
 

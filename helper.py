@@ -2,11 +2,12 @@ import mysql.connector
 
 class MySqlHelper:
 
-    def __init__(self, host, user, password, database):
+    def __init__(self, host, user, password, database, port=3306):
         self.host = host
         self.user = user
         self.password = password
         self.database = database
+        self.port = port
         self.conn = None
         self.cursor = None
 
@@ -16,7 +17,8 @@ class MySqlHelper:
             host = self.host,
             user = self.user,
             password = self.password,
-            database = self.database
+            database = self.database,
+            port = self.port
         )
         self.cursor = self.conn.cursor(dictionary = True)
 

@@ -1,8 +1,13 @@
+import os
+
 import requests
+from dotenv import load_dotenv
 from lxml import etree
 import re
 import mysql.connector
 from helper import MySqlHelper
+
+load_dotenv()
 
 #去掉特殊符号
 import re
@@ -54,7 +59,13 @@ with open('百度热搜.txt', 'w', encoding='utf-8') as f:
         f.write(f"{i:2}. {t}\n")
 
 #写入数据库
-db = MySqlHelper("localhost","root","123456","test")
+db = MySqlHelper(
+    os.getenv("MYSQL_HOST", "localhost"),
+    os.getenv("MYSQL_USER", "root"),
+    os.environ["MYSQL_PASSWORD"],
+    os.getenv("MYSQL_DATABASE", "test"),
+    int(os.getenv("MYSQL_PORT", "3306")),
+)
 db.connect()
 for i, t in enumerate(titles, 1):
     db.add(

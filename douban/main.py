@@ -3,7 +3,7 @@
 import logging
 from sqlalchemy import create_engine, text
 
-from .db import engine, Base, SessionLocal
+from .db import engine, Base, SessionLocal, SERVER_URL, DB_NAME
 from .client import DoubanClient
 from .scraper import DoubanTopScraper
 from .repository import SqlAlchemyMovieRepository  
@@ -12,18 +12,18 @@ from .pipeline import IngestionPipeline
 
 def init_db():
     """
-    自动创建test数据库+创建所有表(如果不存在)
+    自动创建数据库+创建所有表(如果不存在)
     """
     
     engine_root = create_engine(
-        "mysql+pymysql://root:Rutgers123456@localhost:3306/",
+        SERVER_URL,
         pool_pre_ping=True,
     )
 
     
     with engine_root.connect() as conn:
         conn.execute(
-            text("CREATE DATABASE IF NOT EXISTS test CHARACTER SET utf8mb4;")
+            text(f"CREATE DATABASE IF NOT EXISTS `{DB_NAME}` CHARACTER SET utf8mb4;")
         )
         conn.commit()
 
